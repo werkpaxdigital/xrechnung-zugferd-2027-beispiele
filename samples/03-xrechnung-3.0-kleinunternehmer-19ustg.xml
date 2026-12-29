@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  XRechnung 3.0 — UBL 2.1 — Kleinunternehmer-Rechnung gemäß § 19 UStG (Beispiel)
+  Umsatzsteuerkategorie "E" (von der Steuer befreit) mit Befreiungsgrund § 19 UStG.
+  Hinweis: ILLUSTRATIVES BEISPIEL für Entwickler- und Lernzwecke, keine echte Rechnung
+  und keine Steuerberatung. Im Echtbetrieb stets mit Steuerberater abstimmen.
+-->
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+         xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"
+         xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2">
+
+  <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xoev-de:kosit:standard:xrechnung_3.0</cbc:CustomizationID>
+  <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
+
+  <!-- BT-1 Rechnungsnummer -->
+  <cbc:ID>RE-2027-KU-00012</cbc:ID>
+  <!-- BT-2 Rechnungsdatum -->
+  <cbc:IssueDate>2027-01-22</cbc:IssueDate>
+  <!-- BT-3 Rechnungstyp (380 = Handelsrechnung) -->
+  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+  <!-- BT-5 Rechnungswährung -->
+  <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+
+  <cac:AccountingSupplierParty>
+    <cac:Party>
+      <cbc:EndpointID schemeID="EM">info@beispiel-freelancer.de</cbc:EndpointID>
+      <cac:PostalAddress>
+        <cbc:StreetName>Freiberuflerweg 3</cbc:StreetName>
+        <cbc:CityName>Leipzig</cbc:CityName>
+        <cbc:PostalZone>04109</cbc:PostalZone>
+        <cac:Country><cbc:IdentificationCode>DE</cbc:IdentificationCode></cac:Country>
+      </cac:PostalAddress>
+      <cac:PartyLegalEntity>
+        <!-- BT-27 Name des Verkäufers -->
+        <cbc:RegistrationName>Erika Musterfrau — Webdesign &amp; Beratung</cbc:RegistrationName>
+      </cac:PartyLegalEntity>
+    </cac:Party>
+  </cac:AccountingSupplierParty>
+
+  <cac:AccountingCustomerParty>
+    <cac:Party>
+      <cbc:EndpointID schemeID="EM">buchhaltung@muster-agentur.de</cbc:EndpointID>
+      <cac:PostalAddress>
+        <cbc:StreetName>Agenturplatz 1</cbc:StreetName>
+        <cbc:CityName>Leipzig</cbc:CityName>
+        <cbc:PostalZone>04103</cbc:PostalZone>
+        <cac:Country><cbc:IdentificationCode>DE</cbc:IdentificationCode></cac:Country>
+      </cac:PostalAddress>
+      <cac:PartyLegalEntity>
+        <!-- BT-44 Name des Käufers -->
+        <cbc:RegistrationName>Muster Agentur GmbH</cbc:RegistrationName>
+      </cac:PartyLegalEntity>
+    </cac:Party>
+  </cac:AccountingCustomerParty>
+
+  <cac:PaymentMeans>
+    <cbc:PaymentMeansCode>58</cbc:PaymentMeansCode>
+    <cac:PayeeFinancialAccount>
+      <!-- BT-84 IBAN -->
+      <cbc:ID>DE75512108001245126199</cbc:ID>
+      <cbc:Name>Erika Musterfrau</cbc:Name>
+    </cac:PayeeFinancialAccount>
+  </cac:PaymentMeans>
+
+  <!-- BG-23 Umsatzsteueraufschlüsselung: Kategorie "E" = von der Steuer befreit -->
+  <cac:TaxTotal>
+    <!-- BT-110: bei vollständiger Kleinunternehmer-Befreiung 0,00 -->
+    <cbc:TaxAmount currencyID="EUR">0.00</cbc:TaxAmount>
+    <cac:TaxSubtotal>
+      <cbc:TaxableAmount currencyID="EUR">850.00</cbc:TaxableAmount>
+      <cbc:TaxAmount currencyID="EUR">0.00</cbc:TaxAmount>
+      <cac:TaxCategory>
+        <!-- BT-118 Umsatzsteuerkategorie: E = Exempt from tax -->
+        <cbc:ID>E</cbc:ID>
+        <cbc:Percent>0.00</cbc:Percent>
+        <!-- BT-120 Befreiungsgrund (Freitext) -->
+        <cbc:TaxExemptionReason>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).</cbc:TaxExemptionReason>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
+      </cac:TaxCategory>
+    </cac:TaxSubtotal>
+  </cac:TaxTotal>
+
+  <cac:LegalMonetaryTotal>
+    <cbc:LineExtensionAmount currencyID="EUR">850.00</cbc:LineExtensionAmount>
+    <cbc:TaxExclusiveAmount currencyID="EUR">850.00</cbc:TaxExclusiveAmount>
+    <!-- BT-112: identisch zu Netto, da 0% USt. -->
+    <cbc:TaxInclusiveAmount currencyID="EUR">850.00</cbc:TaxInclusiveAmount>
+    <cbc:PayableAmount currencyID="EUR">850.00</cbc:PayableAmount>
+  </cac:LegalMonetaryTotal>
+
+  <cac:InvoiceLine>
+    <cbc:ID>1</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">17</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">850.00</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Webdesign-Beratung (Stunden)</cbc:Name>
+      <cac:ClassifiedTaxCategory>
+        <cbc:ID>E</cbc:ID>
+        <cbc:Percent>0.00</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
+      </cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price>
+      <cbc:PriceAmount currencyID="EUR">50.00</cbc:PriceAmount>
+    </cac:Price>
+  </cac:InvoiceLine>
+
+</Invoice>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  XRechnung 3.0 — UN/CEFACT CrossIndustryInvoice (CII) — Handwerk & Bau-Rechnung (Beispiel)
+  Syntax: urn:cen.eu:en16931:2017#compliant#urn:xoev-de:kosit:standard:xrechnung_3.0
+  Hinweis: ILLUSTRATIVES BEISPIEL für Entwickler- und Lernzwecke, keine echte Rechnung.
+-->
+<rsm:CrossIndustryInvoice
+  xmlns:rsm="urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100"
+  xmlns:ram="urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100"
+  xmlns:udt="urn:un:unece:uncefact:data:standard:UnqualifiedDataType:100">
+
+  <rsm:ExchangedDocumentContext>
+    <ram:GuidelineSpecifiedDocumentContextParameter>
+      <ram:ID>urn:cen.eu:en16931:2017#compliant#urn:xoev-de:kosit:standard:xrechnung_3.0</ram:ID>
+    </ram:GuidelineSpecifiedDocumentContextParameter>
+  </rsm:ExchangedDocumentContext>
+
+  <rsm:ExchangedDocument>
+    <!-- BT-1 Rechnungsnummer -->
+    <ram:ID>RE-2027-BAU-00231</ram:ID>
+    <!-- BT-3 Rechnungstyp (380 = Handelsrechnung) -->
+    <ram:TypeCode>380</ram:TypeCode>
+    <!-- BT-2 Rechnungsdatum -->
+    <ram:IssueDateTime><udt:DateTimeString format="102">20270218</udt:DateTimeString></ram:IssueDateTime>
+    <ram:IncludedNote>
+      <ram:Content>Metraß- und Aufmaßrechnung gemäß beigefügtem Leistungsverzeichnis.</ram:Content>
+    </ram:IncludedNote>
+  </rsm:ExchangedDocument>
+
+  <rsm:SupplyChainTradeTransaction>
+
+    <ram:IncludedSupplyChainTradeLineItem>
+      <ram:AssociatedDocumentLineDocument><ram:LineID>1</ram:LineID></ram:AssociatedDocumentLineDocument>
+      <ram:SpecifiedTradeProduct>
+        <!-- BT-153 Artikelname -->
+        <ram:Name>Trockenbauarbeiten — Montage Ständerwerk (m²)</ram:Name>
+      </ram:SpecifiedTradeProduct>
+      <ram:SpecifiedLineTradeAgreement>
+        <ram:NetPriceProductTradePrice>
+          <!-- BT-146 Einzelpreis -->
+          <ram:ChargeAmount>28.50</ram:ChargeAmount>
+        </ram:NetPriceProductTradePrice>
+      </ram:SpecifiedLineTradeAgreement>
+      <ram:SpecifiedLineTradeDelivery>
+        <!-- BT-129 Menge -->
+        <ram:BilledQuantity unitCode="MTK">120</ram:BilledQuantity>
+      </ram:SpecifiedLineTradeDelivery>
+      <ram:SpecifiedLineTradeSettlement>
+        <ram:ApplicableTradeTax>
+          <ram:TypeCode>VAT</ram:TypeCode>
+          <ram:CategoryCode>S</ram:CategoryCode>
+          <ram:RateApplicablePercent>19.00</ram:RateApplicablePercent>
+        </ram:ApplicableTradeTax>
+        <ram:SpecifiedTradeSettlementLineMonetarySummation>
+          <!-- BT-131 Nettobetrag der Position -->
+          <ram:LineTotalAmount>3420.00</ram:LineTotalAmount>
+        </ram:SpecifiedTradeSettlementLineMonetarySummation>
+      </ram:SpecifiedLineTradeSettlement>
+    </ram:IncludedSupplyChainTradeLineItem>
+
+    <ram:ApplicableHeaderTradeAgreement>
+      <!-- BT-10 Referenz des Käufers -->
+      <ram:BuyerReference>Projekt-Nr. 2027-BAU-77</ram:BuyerReference>
+      <ram:SellerTradeParty>
+        <!-- BT-27 Name des Verkäufers -->
+        <ram:Name>Muster Trockenbau &amp; Ausbau GmbH</ram:Name>
+        <ram:SpecifiedLegalOrganization><ram:ID schemeID="0002">HRB 54321</ram:ID></ram:SpecifiedLegalOrganization>
+        <ram:PostalTradeAddress>
+          <ram:PostcodeCode>90402</ram:PostcodeCode>
+          <ram:LineOne>Handwerkerstraße 9</ram:LineOne>
+          <ram:CityName>Nürnberg</ram:CityName>
+          <ram:CountryID>DE</ram:CountryID>
+        </ram:PostalTradeAddress>
+        <!-- BT-31 USt-IdNr. Verkäufer -->
+        <ram:SpecifiedTaxRegistration><ram:ID schemeID="VA">DE987654321</ram:ID></ram:SpecifiedTaxRegistration>
+      </ram:SellerTradeParty>
+      <ram:BuyerTradeParty>
+        <!-- BT-44 Name des Käufers -->
+        <ram:Name>Wohnungsbaugesellschaft Franken mbH</ram:Name>
+        <ram:PostalTradeAddress>
+          <ram:PostcodeCode>90443</ram:PostcodeCode>
+          <ram:LineOne>Bauherrenallee 3</ram:LineOne>
+          <ram:CityName>Nürnberg</ram:CityName>
+          <ram:CountryID>DE</ram:CountryID>
+        </ram:PostalTradeAddress>
+      </ram:BuyerTradeParty>
+    </ram:ApplicableHeaderTradeAgreement>
+
+    <ram:ApplicableHeaderTradeDelivery/>
+
+    <ram:ApplicableHeaderTradeSettlement>
+      <!-- BT-5 Rechnungswährung -->
+      <ram:InvoiceCurrencyCode>EUR</ram:InvoiceCurrencyCode>
+      <ram:SpecifiedTradeSettlementPaymentMeans>
+        <!-- BT-81 Zahlungsart (58 = SEPA-Überweisung) -->
+        <ram:TypeCode>58</ram:TypeCode>
+        <!-- BT-84 IBAN -->
+        <ram:PayeePartyCreditorFinancialAccount><ram:IBANID>DE44500105175407324931</ram:IBANID></ram:PayeePartyCreditorFinancialAccount>
+      </ram:SpecifiedTradeSettlementPaymentMeans>
+      <ram:ApplicableTradeTax>
+        <!-- BT-110 Gesamtbetrag der Umsatzsteuer -->
+        <ram:CalculatedAmount>649.80</ram:CalculatedAmount>
+        <ram:TypeCode>VAT</ram:TypeCode>
+        <ram:BasisAmount>3420.00</ram:BasisAmount>
+        <ram:CategoryCode>S</ram:CategoryCode>
+        <ram:RateApplicablePercent>19.00</ram:RateApplicablePercent>
+      </ram:ApplicableTradeTax>
+      <ram:SpecifiedTradePaymentTerms>
+        <ram:Description>Zahlbar innerhalb 21 Tagen ohne Abzug.</ram:Description>
+        <ram:DueDateDateTime><udt:DateTimeString format="102">20270311</udt:DateTimeString></ram:DueDateDateTime>
+      </ram:SpecifiedTradePaymentTerms>
+      <ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+        <!-- BT-106 Summe der Positionsnettobeträge -->
+        <ram:LineTotalAmount>3420.00</ram:LineTotalAmount>
+        <!-- BT-109 Gesamtbetrag ohne USt. -->
+        <ram:TaxBasisTotalAmount>3420.00</ram:TaxBasisTotalAmount>
+        <!-- BT-110 Gesamtbetrag der Umsatzsteuer -->
+        <ram:TaxTotalAmount currencyID="EUR">649.80</ram:TaxTotalAmount>
+        <!-- BT-112 Gesamtbetrag mit USt. -->
+        <ram:GrandTotalAmount>4069.80</ram:GrandTotalAmount>
+        <!-- BT-115 Ausstehender Betrag -->
+        <ram:DuePayableAmount>4069.80</ram:DuePayableAmount>
+      </ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+    </ram:ApplicableHeaderTradeSettlement>
+
+  </rsm:SupplyChainTradeTransaction>
+
+</rsm:CrossIndustryInvoice>
